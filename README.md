@@ -223,10 +223,37 @@ smart-opps/
 
 ## Executando em ambiente de desenvolvimento
 
-Para iniciar o projeto:
+Inicie o NestJS em um terminal, com PostgreSQL e as variáveis de ambiente configuradas:
 
 ```bash
 npm run start:dev
 ```
+
+Instale as dependências do front uma vez e inicie o Vite em outro terminal:
+
+```bash
+npm install --prefix frontend
+npm run frontend:dev
+```
+
+O front ficará disponível em `http://localhost:5173`. Durante o desenvolvimento, o Vite encaminha as chamadas `/api` para `http://localhost:3000`, então a API e suas credenciais Groq/PostgreSQL continuam necessárias para analisar e persistir logs.
+
+Para compilar a interface:
+
+```bash
+npm run frontend:build
+```
+
+Em outro ambiente, defina `VITE_API_BASE_URL` no build do front com a URL da API. O proxy `/api` é usado apenas pelo servidor de desenvolvimento do Vite.
+
+### Popular com dados de demonstração
+
+Com o PostgreSQL, a API e a chave Groq ativos, execute no PowerShell:
+
+```powershell
+.\scripts\seed-demo-logs.ps1
+```
+
+O script envia 24 logs variados pelo endpoint `POST /logs`. Cada chamada solicita uma análise real à Groq e cria um registro no banco; executar novamente adiciona cópias. Ao terminar, atualize o dashboard para carregar o histórico.
 
 ---
